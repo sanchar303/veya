@@ -4,6 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#0b0d0e">
+  <meta name="description" content="Veya — your music, your library, your listening space.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Veya">
+  <meta name="mobile-web-app-capable" content="yes">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
   <title>Veya</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -65,12 +72,13 @@
         <div class="topbar-search-wrap">
           <label class="search-box" for="searchInput">
             <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg>
-            <input id="searchInput" type="search" placeholder="Search tracks or artists" autocomplete="off" spellcheck="false" aria-label="Search tracks and artists" aria-expanded="false" aria-controls="searchSuggestions">
+            <input id="searchInput" type="search" placeholder="Search tracks, artists or albums" autocomplete="off" spellcheck="false" aria-label="Search tracks, artists and albums" aria-expanded="false" aria-controls="searchSuggestions">
             <kbd class="enter-hint">ENTER</kbd>
             <button class="clear-search" id="clearSearch" aria-label="Clear search" title="Clear search" type="button"><svg viewBox="0 0 24 24"><path d="m7 7 10 10M17 7 7 17"/></svg></button>
           </label>
           <div class="search-suggestions" id="searchSuggestions" role="listbox" aria-label="Live song suggestions" hidden></div>
         </div>
+        <button class="install-app-button" id="installAppButton" type="button" hidden><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 17v3h16v-3"/></svg><span>Install</span></button>
         <button class="top-action" id="topSettings" aria-label="Open audio studio" title="Audio studio">
           <span class="top-action-mark">V</span><span class="top-action-text">Audio studio</span>
         </button>
@@ -89,6 +97,18 @@
           </div>
         </div>
 
+        <section class="mood-section" aria-label="Explore by mood">
+          <div class="section-heading"><h2>Find your sound</h2></div>
+          <div class="mood-chips">
+            <button class="mood-chip" data-mood="Electronic">Electronic</button>
+            <button class="mood-chip" data-mood="Hip-Hop">Hip-Hop</button>
+            <button class="mood-chip" data-mood="Ambient">Ambient</button>
+            <button class="mood-chip" data-mood="Indie">Indie</button>
+            <button class="mood-chip" data-mood="Jazz">Jazz</button>
+            <button class="mood-chip" data-mood="R&B">R&amp;B</button>
+          </div>
+        </section>
+
         <div class="section-heading trending-heading"><h2>Trending</h2></div>
         <div class="track-grid" id="trendingGrid">
           <div class="loading-card"><span class="loader"></span><span>Loading tracks…</span></div>
@@ -96,19 +116,40 @@
           <div class="loading-card"><span class="loader"></span><span>Loading tracks…</span></div>
         </div>
 
+        <section class="home-shelf" id="recentShelf" hidden>
+          <div class="section-heading"><h2>Recently played</h2><button class="text-button" id="openHistory">View history ↗</button></div>
+          <div class="shelf-grid" id="recentGrid"></div>
+        </section>
+        <section class="home-shelf" id="artistShelf" hidden>
+          <div class="section-heading"><h2>Artists to explore</h2></div>
+          <div class="artist-shelf-grid" id="homeArtists"></div>
+        </section>
+        <section class="home-shelf" id="albumShelf" hidden>
+          <div class="section-heading"><h2>Albums to discover</h2></div>
+          <div class="album-shelf-grid" id="homeAlbums"></div>
+        </section>
       </section>
 
       <section class="view" id="searchView">
         <div class="view-kicker"><span class="section-meta" id="searchCount"></span></div>
         <h1 class="view-title">Search<span class="accent-period">.</span></h1>
         <p class="view-description" id="searchStatus">Search tracks, artists or albums.</p>
+        <div class="search-type-tabs" id="searchTypeTabs" hidden>
+          <button class="search-type-tab active" data-search-tab="tracks">Tracks <span id="searchTrackCount">0</span></button>
+          <button class="search-type-tab" data-search-tab="artists">Artists <span id="searchArtistCount">0</span></button>
+          <button class="search-type-tab" data-search-tab="albums">Albums <span id="searchAlbumCount">0</span></button>
+        </div>
         <div class="results-toolbar" id="resultsToolbar" hidden><span>TRACK</span><span>ARTIST</span><span class="align-right">TIME</span></div>
         <div class="results-list" id="searchResults"></div>
       </section>
 
+      <section class="view" id="detailView">
+        <div id="detailContent"></div>
+      </section>
+
       <section class="view" id="libraryView">
         <div class="library-title-row"><div><h1 class="view-title">Your library<span class="accent-period">.</span></h1><span class="section-meta" id="localCount">0 TRACKS</span></div><div class="library-actions"><button class="secondary-button" id="createPlaylist">New playlist</button><button class="primary-button" id="addLocalFiles"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Add audio</button></div></div>
-        <div class="library-tabs"><button class="library-tab active" data-library-tab="local">Local files</button><button class="library-tab" data-library-tab="favorites">Favourites</button><button class="library-tab" data-library-tab="playlists">Playlists</button></div>
+        <div class="library-tabs"><button class="library-tab active" data-library-tab="local">Local files</button><button class="library-tab" data-library-tab="favorites">Favourites</button><button class="library-tab" data-library-tab="playlists">Playlists</button><button class="library-tab" data-library-tab="history">History</button></div>
         <div id="playlistPanel" hidden></div>
         <div class="results-toolbar local-toolbar" id="localToolbar" hidden><span>TRACK</span><span>FORMAT</span><span class="align-right">TIME</span></div>
         <div class="results-list" id="localResults"><div class="empty-state"><div class="empty-disc">♫</div><strong>No local audio</strong><span>Add audio files from your device.</span><button class="text-button" id="emptyAddFiles">Choose audio files <span>↗</span></button></div></div>
@@ -116,7 +157,7 @@
     </main>
 
     <aside class="queue-panel" aria-label="Listening queue">
-      <div class="queue-header"><div><h2>Queue</h2></div><button class="icon-button small-icon" id="clearQueue" title="Clear upcoming tracks" aria-label="Clear queue"><svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3m3 0-.8 13H6.8L6 7m4 4v5m4-5v5"/></svg></button></div>
+      <div class="queue-header"><div><h2>Queue</h2></div><div class="queue-header-actions"><button class="text-button queue-save" id="saveQueue" title="Save queue as playlist">Save</button><button class="icon-button small-icon queue-close" id="closeQueue" title="Close queue" aria-label="Close queue">×</button><button class="icon-button small-icon" id="clearQueue" title="Clear upcoming tracks" aria-label="Clear queue"><svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3m3 0-.8 13H6.8L6 7m4 4v5m4-5v5"/></svg></button></div></div>
       <div class="queue-now-card" id="queueNowCard">
         <div class="queue-art placeholder-art" id="queueNowArt"><span>V</span></div>
         <div class="queue-now-copy"><span class="queue-state"><i></i> NOW PLAYING</span><strong id="queueTrackTitle">Nothing playing yet</strong><span id="queueTrackArtist">Choose a track to begin</span></div>
@@ -128,6 +169,7 @@
   </div>
 
   <input type="file" id="filePicker" accept="audio/*,.flac,.wav,.aiff,.aif,.alac,.m4a,.mp3,.ogg,.opus" multiple hidden>
+  <input type="file" id="playlistCoverPicker" accept="image/*" hidden>
 
   <footer class="player-bar" id="playerBar">
     <div class="now-playing">
@@ -145,14 +187,56 @@
       </div>
       <div class="timeline-row"><span class="time-readout" id="currentTime">0:00</span><input class="progress-slider" id="progressSlider" type="range" min="0" max="1000" value="0" aria-label="Track progress"><span class="time-readout" id="totalTime">0:00</span></div>
     </div>
+    <button class="player-control mobile-queue-button" id="mobileQueueButton" title="Open queue" aria-label="Open queue"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/><path d="m18 16 3 2-3 2"/></svg></button>
     <div class="player-extras">
-      <div class="quality-chip" id="qualityChip" title="Audio source"><span class="quality-dot"></span><span>READY</span></div>
+      <button class="icon-button lyrics-shortcut" id="lyricsButton" title="Show synced lyrics" aria-label="Show synced lyrics"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16M4 10.5h16M4 15.5h10M4 19h7"/></svg></button>
+      <button class="quality-chip" id="qualityChip" title="View audio quality" aria-label="View audio quality"><span class="quality-dot"></span><span>READY</span></button>
       <button class="crossfade-pill active" id="crossfadeButton" title="Crossfade is on — 5 seconds"><svg viewBox="0 0 24 24"><path d="M4 7h3.5a4 4 0 0 1 3.2 1.6l5.8 7.8A4 4 0 0 0 19.5 18H21M17 14l4 4-4 4M4 17h3.5a4 4 0 0 0 3.2-1.6l1.1-1.5M17 3l4 4-4 4"/></svg><span>5s fade</span></button>
       <button class="player-control volume-button" id="muteButton" title="Mute" aria-label="Mute"><svg viewBox="0 0 24 24"><path d="M4 10v4h4l5 4V6l-5 4H4ZM17 9a5 5 0 0 1 0 6m2.5-9a9 9 0 0 1 0 12"/></svg></button>
       <input class="volume-slider" id="volumeSlider" type="range" min="0" max="100" value="78" aria-label="Volume">
       <button class="icon-button studio-shortcut" id="playerStudio" title="Open audio studio" aria-label="Open audio studio"><svg viewBox="0 0 24 24"><path d="M4 21v-7m0-4V3m8 18v-9m0-4V3m8 18v-5m0-4V3M1 14h6m2-6h6m2 6h6"/></svg></button>
     </div>
   </footer>
+
+  <div class="queue-backdrop" id="queueBackdrop" hidden></div>
+
+  <div class="mobile-player-backdrop" id="mobilePlayer" hidden>
+    <section class="mobile-player-sheet" role="dialog" aria-modal="true" aria-label="Now playing">
+      <div class="mobile-sheet-head"><button class="icon-button" id="closeMobilePlayer" aria-label="Close player">⌄</button><span>NOW PLAYING</span><button class="icon-button" id="mobilePlayerQueue" aria-label="Open queue">☷</button></div>
+      <div class="mobile-player-art" id="mobilePlayerArt"><span>V</span></div>
+      <div class="mobile-player-meta"><div><strong id="mobilePlayerTitle">Nothing playing</strong><span id="mobilePlayerArtist"></span></div><button class="like-button" id="mobileSaveTrack" aria-label="Add to favourites">♡</button></div>
+      <div class="mobile-player-timeline"><span id="mobileCurrentTime">0:00</span><input id="mobileProgress" type="range" min="0" max="1000" value="0" aria-label="Track progress"><span id="mobileTotalTime">0:00</span></div>
+      <div class="mobile-player-controls"><button class="player-control" data-mobile-action="shuffle" aria-label="Shuffle"><svg viewBox="0 0 24 24"><path d="m16 3 4 4-4 4M4 17h2.5a4 4 0 0 0 3.2-1.6l4.6-6.8A4 4 0 0 1 17.5 7H20M16 17l4 4-4-4M4 7h2.5a4 4 0 0 1 3.2 1.6l1.1 1.6M14.3 15.4l.5.7a4 4 0 0 0 2.7 1.9H20"/></svg></button><button class="player-control" data-mobile-action="previous" aria-label="Previous track"><svg viewBox="0 0 24 24"><path d="M5 5v14M19 6 7 12l12 6V6Z"/></svg></button><button class="play-button" data-mobile-action="play" aria-label="Play"><svg viewBox="0 0 24 24"><path d="m8 5 11 7-11 7V5Z"/></svg></button><button class="player-control" data-mobile-action="next" aria-label="Next track"><svg viewBox="0 0 24 24"><path d="M19 5v14M5 6l12 6-12 6V6Z"/></svg></button><button class="player-control" data-mobile-action="repeat" aria-label="Repeat"><svg viewBox="0 0 24 24"><path d="m17 2 4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4m14-1v2a3 3 0 0 1-3 3H3"/></svg></button></div>
+      <div class="mobile-player-bottom"><button class="text-button" id="mobileLyricsButton">Lyrics</button><button class="text-button" id="mobileOpenStudio">Audio studio ↗</button></div>
+    </section>
+  </div>
+
+  <div class="modal-backdrop" id="qualityModal" hidden>
+    <section class="quality-modal" role="dialog" aria-modal="true" aria-labelledby="qualityTitle">
+      <div class="modal-heading"><div><h2 id="qualityTitle">Audio quality</h2></div><button class="icon-button" id="closeQuality" aria-label="Close audio quality">×</button></div>
+      <div id="qualityDetails" class="quality-details"></div>
+      <div class="quality-actions"><button class="secondary-button" id="qualitySaveOffline">Save offline</button><button class="primary-button" id="qualityDownload">Download best available</button></div>
+    </section>
+  </div>
+
+  <div class="modal-backdrop lyrics-backdrop" id="lyricsModal" hidden>
+    <section class="lyrics-modal" role="dialog" aria-modal="true" aria-labelledby="lyricsTitle">
+      <header class="lyrics-heading">
+        <div class="lyrics-track-art" id="lyricsArtwork"><span>V</span></div>
+        <div class="lyrics-track-meta"><span class="detail-kicker">NOW PLAYING</span><h2 id="lyricsTitle">Lyrics</h2><span id="lyricsArtist"></span><span class="lyrics-source" id="lyricsSource">Looking for lyrics…</span></div>
+        <button class="icon-button" id="closeLyrics" aria-label="Close lyrics">×</button>
+      </header>
+      <div class="lyrics-body" id="lyricsBody"><div class="lyrics-message">Choose a song to see its lyrics.</div></div>
+      <footer class="lyrics-footer"><span id="lyricsSyncStatus">Synced lyrics when available</span><div><input type="file" id="lyricsFilePicker" accept=".lrc,text/plain" hidden><button class="secondary-button" id="importLyricsButton" type="button">Import .LRC</button></div></footer>
+    </section>
+  </div>
+
+  <div class="modal-backdrop" id="playlistModal" hidden>
+    <section class="playlist-modal" role="dialog" aria-modal="true" aria-labelledby="playlistModalTitle">
+      <div class="modal-heading"><h2 id="playlistModalTitle">New playlist</h2><button class="icon-button" id="closePlaylistModal" aria-label="Close">×</button></div>
+      <form id="playlistForm"><label class="field-label" for="playlistNameInput">PLAYLIST NAME</label><input class="settings-input" id="playlistNameInput" maxlength="60" placeholder="Give it a name" required><div class="quality-actions"><button class="secondary-button" type="button" id="cancelPlaylist">Cancel</button><button class="primary-button" type="submit">Save playlist</button></div></form>
+    </section>
+  </div>
 
   <div class="modal-backdrop" id="settingsModal" hidden>
     <section class="settings-modal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
@@ -172,6 +256,12 @@
         <div class="settings-section-title"><span class="settings-number">02</span><div><h3>Playback</h3></div></div>
         <div class="setting-card">
           <div class="settings-row"><div class="setting-copy"><strong>Loudness normalization</strong></div><button class="switch" id="normalizerSwitch" role="switch" aria-checked="false" aria-label="Enable loudness normalization"><span></span></button></div>
+          <div class="setting-separator"></div>
+          <div class="settings-row"><div class="setting-copy"><strong>Sleep timer</strong></div><select class="eq-preset sleep-select" id="sleepTimer"><option value="0">Off</option><option value="15">15 min</option><option value="30">30 min</option><option value="45">45 min</option><option value="60">60 min</option><option value="90">90 min</option></select></div>
+          <div class="setting-separator"></div>
+          <div class="settings-row"><div class="setting-copy"><strong>Preload preference</strong></div><select class="eq-preset sleep-select" id="streamingPreference"><option value="best">Load ahead</option><option value="data">Metadata only</option></select></div>
+          <p class="audio-preference-note">This controls how much audio is preloaded, not the stream bitrate. Source quality is set by the catalogue.</p>
+          <div class="sleep-timer-status" id="sleepTimerStatus" hidden></div>
         </div>
       </div>
 
