@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b0d0e">
+  <title>Veya</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Main navigation">
+      <a class="brand" href="#home" aria-label="Veya home">
+        <span class="brand-symbol" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="brand-name">veya<span>.</span></span>
+      </a>
+
+      <div class="sidebar-section">
+        <p class="side-label">YOUR SPACE</p>
+        <button class="nav-item active" data-view="home">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3.5 10 8.5-7 8.5 7v10a1 1 0 0 1-1 1h-5.2v-6.5h-4.6V21H4.5a1 1 0 0 1-1-1z"/></svg>
+          <span>Discover</span>
+        </button>
+        <button class="nav-item" data-view="search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg>
+          <span>Search</span>
+        </button>
+        <button class="nav-item" data-view="library">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4.5h16v15H4zM8 8h8M8 12h8M8 16h5"/></svg>
+          <span>Library</span>
+        </button>
+      </div>
+
+      <div class="sidebar-divider"></div>
+      <div class="sidebar-section collection-section">
+        <div class="sidebar-section-heading"><span></span><button class="icon-button small-icon" id="addFilesSide" title="Add local audio" aria-label="Add local audio"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></div>
+        <button class="nav-item compact-nav" id="favoritesShortcut"><svg viewBox="0 0 24 24"><path d="M20.8 8.8c0 5-8.8 11-8.8 11s-8.8-6-8.8-11A4.8 4.8 0 0 1 12 6.1a4.8 4.8 0 0 1 8.8 2.7Z"/></svg><span>Favourites</span></button>
+        <button class="nav-item compact-nav" id="localLibraryShortcut">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13M9 18a3 3 0 1 1-3-3c1.7 0 3 .8 3 3Zm11-2a3 3 0 1 1-3-3c1.7 0 3 .8 3 3Z"/></svg>
+          <span>Local files</span>
+        </button>
+      </div>
+
+      <div class="sidebar-bottom">
+        <button class="settings-link" id="openSettings">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/><path d="m19.4 13.5 1.1.9-1.7 3-1.4-.5a7.7 7.7 0 0 1-1.7 1l-.3 1.5h-3.5l-.3-1.5a7.7 7.7 0 0 1-1.7-1l-1.4.5-1.7-3 1.1-.9a7.6 7.6 0 0 1 0-2l-1.1-.9 1.7-3 1.4.5a7.7 7.7 0 0 1 1.7-1l.3-1.5h3.5l.3 1.5a7.7 7.7 0 0 1 1.7 1l1.4-.5 1.7 3-1.1.9a7.6 7.6 0 0 1 0 2Z"/></svg>
+          <span>Audio studio</span><kbd>⌘ ,</kbd>
+        </button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="history-controls" aria-label="Navigation">
+          <button class="icon-button history-button" id="backButton" title="Go to discover" aria-label="Go to discover"><svg viewBox="0 0 24 24"><path d="m14.5 5-7 7 7 7"/></svg></button>
+          <button class="icon-button history-button" id="forwardButton" title="Go to library" aria-label="Go to library"><svg viewBox="0 0 24 24"><path d="m9.5 5 7 7-7 7"/></svg></button>
+        </div>
+        <div class="topbar-search-wrap">
+          <label class="search-box" for="searchInput">
+            <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg>
+            <input id="searchInput" type="search" placeholder="Search tracks or artists" autocomplete="off" spellcheck="false" aria-label="Search tracks and artists" aria-expanded="false" aria-controls="searchSuggestions">
+            <kbd class="enter-hint">ENTER</kbd>
+            <button class="clear-search" id="clearSearch" aria-label="Clear search" title="Clear search" type="button"><svg viewBox="0 0 24 24"><path d="m7 7 10 10M17 7 7 17"/></svg></button>
+          </label>
+          <div class="search-suggestions" id="searchSuggestions" role="listbox" aria-label="Live song suggestions" hidden></div>
+        </div>
+        <button class="top-action" id="topSettings" aria-label="Open audio studio" title="Audio studio">
+          <span class="top-action-mark">V</span><span class="top-action-text">Audio studio</span>
+        </button>
+      </header>
+
+      <section class="view active-view" id="homeView">
+        <div class="hero-panel">
+          <div class="hero-grain" aria-hidden="true"></div>
+          <div class="hero-copy">
+            <h1>Discover<br><em>music.</em></h1>
+            <button class="hero-cta" id="focusSearch"><span>Browse music</span><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <div class="hero-disc disc-back"></div><div class="hero-disc disc-front"><div class="disc-label"><span>V</span></div></div>
+            <div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div>
+          </div>
+        </div>
+
+        <div class="section-heading trending-heading"><h2>Trending</h2></div>
+        <div class="track-grid" id="trendingGrid">
+          <div class="loading-card"><span class="loader"></span><span>Loading tracks…</span></div>
+          <div class="loading-card"><span class="loader"></span><span>Loading tracks…</span></div>
+          <div class="loading-card"><span class="loader"></span><span>Loading tracks…</span></div>
+        </div>
+
+      </section>
+
+      <section class="view" id="searchView">
+        <div class="view-kicker"><span class="section-meta" id="searchCount"></span></div>
+        <h1 class="view-title">Search<span class="accent-period">.</span></h1>
+        <p class="view-description" id="searchStatus">Search tracks, artists or albums.</p>
+        <div class="results-toolbar" id="resultsToolbar" hidden><span>TRACK</span><span>ARTIST</span><span class="align-right">TIME</span></div>
+        <div class="results-list" id="searchResults"></div>
+      </section>
+
+      <section class="view" id="libraryView">
+        <div class="library-title-row"><div><h1 class="view-title">Your library<span class="accent-period">.</span></h1><span class="section-meta" id="localCount">0 TRACKS</span></div><div class="library-actions"><button class="secondary-button" id="createPlaylist">New playlist</button><button class="primary-button" id="addLocalFiles"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Add audio</button></div></div>
+        <div class="library-tabs"><button class="library-tab active" data-library-tab="local">Local files</button><button class="library-tab" data-library-tab="favorites">Favourites</button><button class="library-tab" data-library-tab="playlists">Playlists</button></div>
+        <div id="playlistPanel" hidden></div>
+        <div class="results-toolbar local-toolbar" id="localToolbar" hidden><span>TRACK</span><span>FORMAT</span><span class="align-right">TIME</span></div>
+        <div class="results-list" id="localResults"><div class="empty-state"><div class="empty-disc">♫</div><strong>No local audio</strong><span>Add audio files from your device.</span><button class="text-button" id="emptyAddFiles">Choose audio files <span>↗</span></button></div></div>
+      </section>
+    </main>
+
+    <aside class="queue-panel" aria-label="Listening queue">
+      <div class="queue-header"><div><h2>Queue</h2></div><button class="icon-button small-icon" id="clearQueue" title="Clear upcoming tracks" aria-label="Clear queue"><svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3m3 0-.8 13H6.8L6 7m4 4v5m4-5v5"/></svg></button></div>
+      <div class="queue-now-card" id="queueNowCard">
+        <div class="queue-art placeholder-art" id="queueNowArt"><span>V</span></div>
+        <div class="queue-now-copy"><span class="queue-state"><i></i> NOW PLAYING</span><strong id="queueTrackTitle">Nothing playing yet</strong><span id="queueTrackArtist">Choose a track to begin</span></div>
+      </div>
+      <div class="queue-divider"></div>
+      <div class="queue-list-heading"><span>COMING UP</span><span id="queueCount">0 TRACKS</span></div>
+      <div class="queue-list" id="queueList"><div class="queue-empty"><span class="queue-empty-mark">⌁</span><span>Queue is empty.</span></div></div>
+    </aside>
+  </div>
+
+  <input type="file" id="filePicker" accept="audio/*,.flac,.wav,.aiff,.aif,.alac,.m4a,.mp3,.ogg,.opus" multiple hidden>
+
+  <footer class="player-bar" id="playerBar">
+    <div class="now-playing">
+      <div class="now-art placeholder-art" id="nowArt"><span>V</span></div>
+      <div class="now-copy"><strong id="nowTitle">Nothing playing</strong><span id="nowArtist"></span></div>
+      <button class="like-button" id="saveTrack" title="Add to favourites" aria-label="Add to favourites">♡</button>
+    </div>
+    <div class="player-center">
+      <div class="transport-controls">
+        <button class="player-control" id="shuffleButton" title="Shuffle off" aria-label="Shuffle off"><svg viewBox="0 0 24 24"><path d="m16 3 4 4-4 4M4 17h2.5a4 4 0 0 0 3.2-1.6l4.6-6.8A4 4 0 0 1 17.5 7H20M16 17l4 4-4-4M4 7h2.5a4 4 0 0 1 3.2 1.6l1.1 1.6M14.3 15.4l.5.7a4 4 0 0 0 2.7 1.9H20"/></svg></button>
+        <button class="player-control" id="previousButton" title="Previous track" aria-label="Previous track"><svg viewBox="0 0 24 24"><path d="M5 5v14M19 6 7 12l12 6V6Z"/></svg></button>
+        <button class="play-button" id="playButton" title="Play" aria-label="Play"><svg class="play-symbol" viewBox="0 0 24 24"><path d="m8 5 11 7-11 7V5Z"/></svg></button>
+        <button class="player-control" id="nextButton" title="Next track" aria-label="Next track"><svg viewBox="0 0 24 24"><path d="M19 5v14M5 6l12 6-12 6V6Z"/></svg></button>
+        <button class="player-control repeat-button" id="repeatButton" title="Repeat off" aria-label="Repeat off"><svg viewBox="0 0 24 24"><path d="m17 2 4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4m14-1v2a3 3 0 0 1-3 3H3"/></svg></button>
+      </div>
+      <div class="timeline-row"><span class="time-readout" id="currentTime">0:00</span><input class="progress-slider" id="progressSlider" type="range" min="0" max="1000" value="0" aria-label="Track progress"><span class="time-readout" id="totalTime">0:00</span></div>
+    </div>
+    <div class="player-extras">
+      <div class="quality-chip" id="qualityChip" title="Audio source"><span class="quality-dot"></span><span>READY</span></div>
+      <button class="crossfade-pill active" id="crossfadeButton" title="Crossfade is on — 5 seconds"><svg viewBox="0 0 24 24"><path d="M4 7h3.5a4 4 0 0 1 3.2 1.6l5.8 7.8A4 4 0 0 0 19.5 18H21M17 14l4 4-4 4M4 17h3.5a4 4 0 0 0 3.2-1.6l1.1-1.5M17 3l4 4-4 4"/></svg><span>5s fade</span></button>
+      <button class="player-control volume-button" id="muteButton" title="Mute" aria-label="Mute"><svg viewBox="0 0 24 24"><path d="M4 10v4h4l5 4V6l-5 4H4ZM17 9a5 5 0 0 1 0 6m2.5-9a9 9 0 0 1 0 12"/></svg></button>
+      <input class="volume-slider" id="volumeSlider" type="range" min="0" max="100" value="78" aria-label="Volume">
+      <button class="icon-button studio-shortcut" id="playerStudio" title="Open audio studio" aria-label="Open audio studio"><svg viewBox="0 0 24 24"><path d="M4 21v-7m0-4V3m8 18v-9m0-4V3m8 18v-5m0-4V3M1 14h6m2-6h6m2 6h6"/></svg></button>
+    </div>
+  </footer>
+
+  <div class="modal-backdrop" id="settingsModal" hidden>
+    <section class="settings-modal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+      <div class="modal-heading"><div><h2 id="settingsTitle">Audio studio<span class="accent-period">.</span></h2></div><button class="icon-button close-modal" id="closeSettings" aria-label="Close audio studio"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+
+      <div class="settings-section">
+        <div class="settings-section-title"><span class="settings-number">01</span><div><h3>Spatial audio</h3></div></div>
+        <div class="setting-card">
+          <div class="settings-row"><div class="setting-copy"><strong>8D sound</strong></div><button class="switch" id="spatialSwitch" role="switch" aria-checked="false" aria-label="Enable 8D sound"><span></span></button></div>
+          <div class="setting-separator"></div>
+          <div class="settings-row"><div class="setting-copy"><strong>Crossfade</strong></div><button class="switch is-on" id="crossfadeSwitch" role="switch" aria-checked="true" aria-label="Enable crossfade"><span></span></button></div>
+          <div class="range-setting"><div><label for="crossfadeRange">Transition length</label><strong id="crossfadeValue">5 seconds</strong></div><input type="range" id="crossfadeRange" min="0" max="12" value="5"><div class="range-ends"><span>Off</span><span>12 seconds</span></div></div>
+        </div>
+      </div>
+
+      <div class="settings-section">
+        <div class="settings-section-title"><span class="settings-number">02</span><div><h3>Playback</h3></div></div>
+        <div class="setting-card">
+          <div class="settings-row"><div class="setting-copy"><strong>Loudness normalization</strong></div><button class="switch" id="normalizerSwitch" role="switch" aria-checked="false" aria-label="Enable loudness normalization"><span></span></button></div>
+        </div>
+      </div>
+
+      <div class="settings-section equalizer-section">
+        <div class="settings-section-title"><span class="settings-number">03</span><div><h3>Equalizer</h3></div><button class="text-button reset-eq" id="resetEq">Reset EQ</button></div>
+        <div class="setting-card eq-card">
+          <div class="eq-top-row"><label class="eq-enable"><input type="checkbox" id="eqEnabled"><span class="custom-check"></span><span>Equalizer enabled</span></label><select class="eq-preset" id="eqPreset" aria-label="Equalizer preset"><option value="custom">Custom</option><option value="flat">Flat</option><option value="bass">Bass lift</option><option value="vocal">Vocal clarity</option><option value="treble">Treble detail</option><option value="warm">Warm</option><option value="rock">Rock</option></select></div>
+          <div class="eq-bands" id="eqBands">
+            <label class="eq-band"><span>31</span><input type="range" min="-12" max="12" step="1" value="0" data-eq-index="0" aria-label="31 hertz"><strong>0</strong></label>
+            <label class="eq-band"><span>62</span><input type="range" min="-12" max="12" step="1" value="0" data-eq-index="1" aria-label="62 hertz"><strong>0</strong></label>
+            <label class="eq-band"><span>125</span><input type="range" min="-12" max="12" step="1" value="0" data-eq-index="2" aria-label="125 hertz"><strong>0</strong></label>
+            <label class="eq-band"><span>250</span><input type="range" min="-12" max="12" step="1" value="0" data-eq-index="3" aria-label="250 hertz"><strong>0</strong></label>
+            <label class="eq-band"><span>500</span><input type="range" min="-12" max="12" step="1" value="0" data-eq-index="4" aria-label="500 hertz"><strong>0</strong></label>
+            <label class="eq-band"><span>1k</span><input type="range" min="-12" max="12" step="1" value="0" data-eq-index="5" aria-label="1 kilohertz"><strong>0</strong></label>
+            <label class="eq-band"><span>2k</span><input type="range" min="-12" max="12" step="1" value="0" data-eq-index="6" aria-label="2 kilohertz"><strong>0</strong></label>
+            <label class="eq-band"><span>4k</span><input type="range" min="-12" max="12" step="1" value="0" data-eq-index="7" aria-label="4 kilohertz"><strong>0</strong></label>
+            <label class="eq-band"><span>8k</span><input type="range" min="-12" max="12" step="1" value="0" data-eq-index="8" aria-label="8 kilohertz"><strong>0</strong></label>
+            <label class="eq-band"><span>16k</span><input type="range" min="-12" max="12" step="1" value="0" data-eq-index="9" aria-label="16 kilohertz"><strong>0</strong></label>
+          </div>
+          <div class="eq-scale"><span>−12 dB</span><span>0</span><span>+12 dB</span></div>
+        </div>
+      </div>
+      <div class="modal-bottom"><button class="done-button" id="doneSettings">Done <svg viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg></button></div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
